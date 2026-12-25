@@ -7,8 +7,8 @@
 <meta name="description" content="දකුණේ පාරම්පරික රසය දැන් ගම්පොළට. මැටි වලඳේ පදමට පිසූ නැවුම් මාළු ඇබුල් තියල්.">
 <meta name="theme-color" content="#5D4037">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Sinhala",sans-serif;background:#FFF8EE;color:#3E2723}
 header{background:#5D4037;color:#FFE9B8;text-align:center;padding:18px 14px 12px}
@@ -27,7 +27,7 @@ footer{text-align:center;padding:20px;color:#6D4C41}
 </head>
 <body>
 <header>
-<img src="icon.svg" alt="දකුණේ ඇබුල් තියල්">
+<img src="icons/icon-192.png" alt="දකුණේ ඇබුල් තියල්">
 <h1>දකුණේ ඇබුල් තියල්</h1>
 <p class="sub">රසයේ උපන් ගම දකුණේ පාරම්පරික රසය දැන් ගම්පොළට!</p>
 </header>
@@ -48,10 +48,14 @@ footer{text-align:center;padding:20px;color:#6D4C41}
 <script>
 let deferredPrompt=null;
 const btn=document.getElementById('installBtn'),note=document.getElementById('installNote');
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;btn.textContent='📱 App එක phone එකට install කරන්න';});
+window.addEventListener('appinstalled',()=>{btn.textContent='✅ App එක install වුණා';note.textContent='දැන් phone එකේ home screen එකේ ඇබුල් තියල් icon එක තියෙනවා.';});
 btn.addEventListener('click',async()=>{
- if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;}
- else{note.textContent='Android Chrome: උඩ ⋮ menu එක → Install app / Add to Home screen ඔබන්න. iPhone Safari: Share → Add to Home Screen.';}
+ if(deferredPrompt){deferredPrompt.prompt();const r=await deferredPrompt.userChoice;if(r.outcome==='accepted'){btn.textContent='✅ App එක install වුණා';}deferredPrompt=null;return;}
+ const ua=navigator.userAgent;
+ if(/iPhone|iPad|iPod/.test(ua)){note.innerHTML='<b>iPhone:</b> පහළ <b>Share</b> button එක ඔබන්න → <b>Add to Home Screen</b> ඔබන්න → <b>Add</b> ඔබන්න. එතකොට shortcut එක home screen එකට එනවා.';}
+ else{note.innerHTML='<b>Android:</b> Chrome එකේ උඩ දකුණේ <b>⋮</b> ඔබන්න → <b>Install app</b> නැත්නම් <b>Add to Home screen</b> ඔබන්න → <b>Install/Add</b> ඔබන්න.';}
+ note.scrollIntoView({behavior:'smooth',block:'center'});
 });
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
 </script>
