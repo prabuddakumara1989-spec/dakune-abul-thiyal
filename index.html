@@ -130,13 +130,33 @@ input[type=text],input[type=date]{width:100%;padding:13px;border-radius:12px;bor
  .hero p.lead{font-size:14.5px}
  .btn-red,.btn-ghost{padding:13px 22px;font-size:14px}
 }
+
+/* ORDER ACTIONS 3-2-1: clay lid + steam + ember */
+.order-now,.hero .btn-red{position:relative;overflow:visible;animation:emberPulse 2.4s ease-in-out infinite}
+.order-now::after,.hero .btn-red::after{content:"";position:absolute;inset:0;border:2px solid rgba(255,201,77,.9);border-radius:999px;opacity:0;pointer-events:none}
+.order-now:active::after,.hero .btn-red:active::after{animation:emberRing .4s ease-out}
+@keyframes emberPulse{0%,100%{box-shadow:0 4px 16px rgba(198,40,40,.35),0 0 0 rgba(255,201,77,0)}50%{box-shadow:0 4px 22px rgba(198,40,40,.65),0 0 26px rgba(255,140,40,.55),0 0 8px rgba(255,201,77,.8)}}
+@keyframes emberRing{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.steam{position:absolute;bottom:82%;width:9px;height:30px;border-radius:50%;background:linear-gradient(180deg,rgba(255,220,150,0),rgba(255,205,110,.75),rgba(255,220,150,0));filter:blur(3px);opacity:0;pointer-events:none;animation:steamRise 3s linear infinite}
+.steam.s1{left:28%}.steam.s2{left:50%;animation-delay:1s}.steam.s3{left:70%;animation-delay:2s}
+@keyframes steamRise{0%{transform:translateY(6px) scaleX(1);opacity:0}35%{opacity:.85}100%{transform:translateY(-26px) scaleX(1.6);opacity:0}}
+.order-now:active .steam,.hero .btn-red:active .steam{animation-duration:.6s}
+.btn-order,.btn-pkg{display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative;transition:box-shadow .25s}
+.btn-pkg{display:flex}
+.btn-order:active,.btn-pkg:active{box-shadow:0 0 24px rgba(255,140,40,.75),0 0 8px rgba(255,201,77,.9)}
+.clay-lid{width:24px;height:24px;flex:none;overflow:visible}
+.clay-lid .lid-top{transform-box:fill-box;transform-origin:bottom right;transition:transform .2s ease}
+.btn-order:active .lid-top,.btn-pkg:active .lid-top,.btn-order:hover .lid-top,.btn-pkg:hover .lid-top{transform:translateY(-3px) rotate(-25deg)}
+.clay-lid .lid-glow{opacity:0;transition:opacity .2s}
+.btn-order:active .lid-glow,.btn-pkg:active .lid-glow,.btn-order:hover .lid-glow,.btn-pkg:hover .lid-glow{opacity:.95}
+@media(prefers-reduced-motion:reduce){.order-now,.hero .btn-red,.steam{animation:none}.clay-lid .lid-top{transition:none}}
 </style></head><body>
 <header><div class="nav">
 <button class="brand" onclick="showTab('home')"><img id="navLogo" alt="දකුණේ ඇබුල් තියල්"><span><span class="bt">දකුණේ ඇබුල් තියල්</span><br><span class="bs">MAYUMI FOOD DIARY</span></span></button>
 <nav class="tabs">
 <button class="tab active" data-tab="home">Home</button><button class="tab" data-tab="menu">Menu</button><button class="tab" data-tab="packages">Packages</button><button class="tab" data-tab="gallery">Gallery</button><button class="tab" data-tab="about">About Us</button><button class="tab" data-tab="contact">Contact</button>
 </nav>
-<button class="order-now" onclick="showTab('packages')">Order Now →</button>
+<button class="order-now" onclick="showTab('packages')"><span class="steam s1"></span><span class="steam s2"></span><span class="steam s3"></span>Order Now →</button>
 </div></header>
 
 <section id="home" class="active">
@@ -149,7 +169,7 @@ input[type=text],input[type=date]{width:100%;padding:13px;border-radius:12px;bor
 <p class="orn">— ❦ —</p>
 <div class="script-row"><span class="script">Mayumi Food Diary</span></div>
 <p class="lead">Authentic Southern flavours, slow-cooked with love. Traditional Ambul Thiyal, wholesome curries and the true taste of our village kitchen — delivered fresh to your table.</p>
-<div class="hero-btns"><button class="btn-red" onclick="showTab('packages')">Order Now →</button><button class="btn-ghost" onclick="showTab('menu')">Explore Menu →</button></div>
+<div class="hero-btns"><button class="btn-red" onclick="showTab('packages')"><span class="steam s1"></span><span class="steam s2"></span><span class="steam s3"></span>Order Now →</button><button class="btn-ghost" onclick="showTab('menu')">Explore Menu →</button></div>
 <div class="trust">
 <div><svg viewBox="0 0 24 24"><path d="M12 21c-5 0-8-3.5-8-9V5c6 0 12 1 16 5-1 6-4 11-8 11z"/><path d="M4 21c3-6 7-10 12-13"/></svg><b>100% Traditional</b><span>Authentic Recipes</span></div>
 <div><svg viewBox="0 0 24 24"><path d="M12 3c1 4-4 6-4 10a4.5 4.5 0 0 0 9 0c0-2-1-3.5-2-5-.3 1.2-1 2-2 2.5C13.5 8 13 5.5 12 3z"/></svg><b>Fresh &amp; Homestyle</b><span>Cooked Daily</span></div>
@@ -212,22 +232,23 @@ const WA='94776292156';
 navLogo.src=IMG.logo;footLogo.src=IMG.logo;heroImg.src=IMG.hero;aboutLogo.src=IMG.mayumi;
 function showTab(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo(0,0);}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+const LID='<svg class="clay-lid" viewBox="0 0 24 24" aria-hidden="true"><ellipse class="lid-glow" cx="12" cy="10" rx="7" ry="2.4" fill="#FFC94D"/><g class="lid-top"><path d="M5 10a7 4.5 0 0 1 14 0z" fill="#8A4B24" stroke="#FFC94D" stroke-width=".8"/><circle cx="12" cy="5.2" r="1.5" fill="#FFC94D"/></g><path d="M4 11h16l-1.6 7a3 3 0 0 1-3 2.4H8.6a3 3 0 0 1-3-2.4z" fill="#6E3A1C" stroke="#E9B44C" stroke-width=".8"/></svg>';
 const sig=[
  ['dish-fish','BEST SELLER','Fish Ambul Thiyal','Sour, spicy &amp; rich — our famous traditional fish curry, slow-cooked in a clay pot.','Rs. 2,500','per portion'],
  ['dish-meat',"CHEF'S SPECIAL",'Dark Spiced Meat Curry',"Deep-roasted spices, tender meat and a bold, smoky southern flavour you'll never forget.",'Rs. 3,500','per portion'],
  ['dish-polos','VEGETARIAN','Polos Ambul Thiyal','Tender young jackfruit simmered in tangy, spiced gravy — a wholesome traditional favourite.','Rs. 1,800','serves 3–4']];
-sigGrid.innerHTML=sig.map(d=>`<div class="card"><img class="ph" src="${IMG[d[0]]}" alt="${d[2]}"><div class="bd"><span class="badge">${d[1]}</span><h3>${d[2]}</h3><p class="desc">${d[3]}</p><div class="price-row"><p class="price">${d[4]}<small>${d[5]}</small></p><button class="btn-order" onclick="showTab('menu')">Order →</button></div></div></div>`).join('');
+sigGrid.innerHTML=sig.map(d=>`<div class="card"><img class="ph" src="${IMG[d[0]]}" alt="${d[2]}"><div class="bd"><span class="badge">${d[1]}</span><h3>${d[2]}</h3><p class="desc">${d[3]}</p><div class="price-row"><p class="price">${d[4]}<small>${d[5]}</small></p><button class="btn-order" onclick="showTab('menu')">${LID}Order →</button></div></div></div>`).join('');
 const leaf='<svg viewBox="0 0 24 24"><path d="M12 21c-5 0-8-3.5-8-9V5c6 0 12 1 16 5-1 6-4 11-8 11z"/><path d="M4 21c3-6 7-10 12-13"/></svg>';
 const crown='<svg viewBox="0 0 24 24"><path d="M3 18h18M4 18L3 8l6 4 3-7 3 7 6-4-1 10z"/></svg>';
 const homePkgs=[
  ['pkg1','Package 1','The Southern Catch',['Fish Ambul Thiyal (Large)','White Rice / Red Rice','Pol Sambol &amp; Fried Lentils','Cucumber &amp; Lime','Dhal Curry'],'Rs. 7,500','serves 3–4','',leaf],
  ['pkg2','Package 2','The Royal Feast',['Fish Ambul Thiyal + Meat Curry','Rice, Dhal &amp; Pol Sambol','Polos Ambul Thiyal','Papadam &amp; Salad','Sweet — Watalappam'],'Rs. 12,500','serves 5–6','MOST POPULAR',crown],
  ['pkg3','Package 3','Mushroom &amp; More',['Mushroom Curry','Polos Ambul Thiyal','Rice &amp; Dhal Curry','Sambol &amp; Salad','Healthy &amp; Wholesome'],'Rs. 6,500','serves 3–4','',crown]];
-function pkgCard(p){return `<div class="card pkg"><div class="ph-wrap"><img class="ph" src="${IMG[p[0]]}" alt="${p[2]}">${p[6]?`<span class="ribbon">${p[6]}</span>`:''}<span class="medallion">${p[7]}</span></div><div class="bd"><p class="pkg-no">${p[1]}</p><h3>${p[2]}</h3><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><div class="price-row"><p class="price">${p[4]}<small>${p[5]}</small></p></div><button class="btn-pkg" onclick="showTab('packages')">Order Package →</button></div></div>`;}
+function pkgCard(p){return `<div class="card pkg"><div class="ph-wrap"><img class="ph" src="${IMG[p[0]]}" alt="${p[2]}">${p[6]?`<span class="ribbon">${p[6]}</span>`:''}<span class="medallion">${p[7]}</span></div><div class="bd"><p class="pkg-no">${p[1]}</p><h3>${p[2]}</h3><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><div class="price-row"><p class="price">${p[4]}<small>${p[5]}</small></p></div><button class="btn-pkg" onclick="showTab('packages')">${LID}Order Package →</button></div></div>`;}
 homePkgGrid.innerHTML=homePkgs.map(pkgCard).join('');
 pkgGrid.innerHTML=homePkgs.map(pkgCard).join('');
 const menu=[['Fish Ambul Thiyal','මාළු ඇබුල් තියල්',2500,'dish-fish'],['Prawn Curry','ඉස්සන් ව්‍යංජනය',3500,'pkg2'],['Polos Ambul Thiyal','පොලොස් ඇබුල් තියල්',1800,'dish-polos'],['Karawila Curry','කරවිල ව්‍යංජනය',1200,'karawila'],['Mushroom Curry','බිම්මල් ව්‍යංජනය',1800,'pkg3'],['Dark Spiced Meat Curry','කළු මස් ව්‍යංජනය',3500,'dish-meat']];
-menuGrid.innerHTML=menu.map(m=>`<div class="card"><img class="ph" src="${IMG[m[3]]}" alt="${m[0]}"><div class="bd"><h3>${m[0]}</h3><p class="desc">${m[1]}</p><div class="price-row"><p class="price">Rs. ${m[2].toLocaleString()}</p><a class="btn-order" style="text-decoration:none" href="https://wa.me/${WA}?text=${encodeURIComponent(m[0]+' order karanna ona')}">Order →</a></div></div></div>`).join('');
+menuGrid.innerHTML=menu.map(m=>`<div class="card"><img class="ph" src="${IMG[m[3]]}" alt="${m[0]}"><div class="bd"><h3>${m[0]}</h3><p class="desc">${m[1]}</p><div class="price-row"><p class="price">Rs. ${m[2].toLocaleString()}</p><a class="btn-order" style="text-decoration:none" href="https://wa.me/${WA}?text=${encodeURIComponent(m[0]+' order karanna ona')}">${LID}Order →</a></div></div></div>`).join('');
 galGrid.innerHTML=['hero','dish-fish','dish-meat','dish-polos','pkg1','pkg2','pkg3','karawila','mayumi'].map(k=>`<img src="${IMG[k]}" alt="Dakune Abul Thiyal">`).join('');
 const pkgs={1:['Package 1 – The Southern Catch',7500,2,1,3],2:['Package 2 – The Royal Feast',12500,3,2,4],3:['Package 3 – Mushroom & More',6500,1,1,2]};
 const groups={fishBox:['ටූනා ඇබුල් තියල්','තලපත් ඇබුල් තියල්','බලයා ඇබුල් තියල්'],meatBox:['කුකුළු මස් ව්‍යංජනය','ඉස්සන් ව්‍යංජනය','කළු මස් ව්‍යංජනය'],vegBox:['පිපිඤ්ඤා','කරවිල','පොලොස්','වට්ටක්කා']};
