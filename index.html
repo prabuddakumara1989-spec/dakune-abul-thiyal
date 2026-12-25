@@ -198,20 +198,20 @@ backdrop-filter:blur(7px) saturate(1.15);-webkit-backdrop-filter:blur(7px) satur
 @media(prefers-reduced-motion:reduce){.card{animation:none;transition:none}.card::before{animation:none;opacity:0}.card:hover,.card:active{transform:none}}
 
 /* NAV TAB DESIGN #4: clayTab Clay Pot Tabs */
-.tabs{padding-top:16px;margin-top:-6px}
+.tabs{padding-top:44px;margin-top:-30px}
 .tabs button{position:relative;color:#E8D9BC}
 .tabs button.active{color:var(--gold2);border-bottom-color:transparent;text-shadow:0 0 12px rgba(255,180,70,.65)}
 .tabs button.active::after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:3px;border-radius:99px;background:linear-gradient(90deg,transparent,#C62828 18%,#FFC94D 50%,#C62828 82%,transparent);box-shadow:0 0 12px rgba(255,140,40,.9),0 2px 8px rgba(198,40,40,.8);animation:clayTabUnderline 2.4s ease-in-out infinite}
 @keyframes clayTabUnderline{0%,100%{opacity:.75;transform:scaleX(.92)}50%{opacity:1;transform:scaleX(1)}}
-.clayTab-pot{position:absolute;left:50%;bottom:calc(100% - 15px);width:30px;height:30px;transform:translateX(-50%) translateY(8px) scale(.55);opacity:0;pointer-events:none;transition:opacity .35s ease,transform .45s cubic-bezier(.34,1.56,.64,1);filter:drop-shadow(0 0 8px rgba(255,160,50,.65))}
+.clayTab-pot{position:absolute;left:50%;top:-18px;width:32px;height:30px;transform:translateX(-50%) translateY(8px) scale(.55);opacity:0;pointer-events:none;transition:opacity .35s ease,transform .45s cubic-bezier(.34,1.56,.64,1);filter:drop-shadow(0 0 8px rgba(255,160,50,.65))}
 .tabs button.active .clayTab-pot{opacity:1;transform:translateX(-50%) translateY(0) scale(1);animation:clayTabBob 2.6s ease-in-out infinite}
 @keyframes clayTabBob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-1.5px)}}
-.clayTab-pot svg{width:30px;height:25px;overflow:visible;display:block}
-.ct-steam{position:absolute;bottom:20px;width:6px;height:13px;border-radius:50%;background:linear-gradient(180deg,rgba(255,240,210,0),rgba(255,220,170,.85),rgba(255,240,210,0));filter:blur(2.5px);opacity:0;animation:clayTabSteam 2.8s linear infinite}
-.ct-steam.s1{left:9px}.ct-steam.s2{left:16px;animation-delay:.9s}.ct-steam.s3{left:23px;animation-delay:1.8s}
-@keyframes clayTabSteam{0%{transform:translateY(5px) scaleX(1);opacity:0}35%{opacity:.9}100%{transform:translateY(-10px) scaleX(1.7);opacity:0}}
-@media(max-width:860px){.tabs{padding-top:16px;margin-top:0}}
-@media(prefers-reduced-motion:reduce){.tabs button.active::after,.tabs button.active .clayTab-pot,.ct-steam{animation:none}.clayTab-pot{transition:none}}
+.clayTab-pot svg{width:32px;height:27px;overflow:visible;display:block}
+.ct-steam{position:absolute;bottom:23px;width:9px;height:28px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,252,240,.98),rgba(255,215,140,.95),rgba(255,255,255,0));filter:blur(1.6px);opacity:0;animation:clayTabSteam 2.6s linear infinite;z-index:2}
+.ct-steam.s1{left:6px}.ct-steam.s2{left:13px;animation-delay:.85s}.ct-steam.s3{left:20px;animation-delay:1.7s}
+@keyframes clayTabSteam{0%{transform:translateY(6px) scaleX(.8);opacity:0}25%{opacity:1}60%{opacity:.9}100%{transform:translateY(-24px) scaleX(1.8);opacity:0}}
+@media(max-width:860px){.tabs{padding-top:44px;margin-top:-28px}}
+@media(prefers-reduced-motion:reduce){.tabs button.active::after,.tabs button.active .clayTab-pot{animation:none}.ct-steam{animation:none;opacity:.85}.clayTab-pot{transition:none}}
 </style></head><body>
 <header><div class="nav">
 <button class="brand" onclick="showTab('home')"><img id="navLogo" alt="දකුණේ ඇබුල් තියල්"><span><span class="bt">දකුණේ ඇබුල් තියල්</span><br><span class="bs">MAYUMI FOOD DIARY</span></span></button>
