@@ -18,7 +18,7 @@ a{color:#FFC94D}.msg{min-height:22px;color:#ffb4a2;font-size:14px}.ok{color:#8ee
 <div class="field" id="confirmField" style="display:none">🔑<input id="pw2" type="password" placeholder="New password again / අලුත් මුරපදය නැවත" autocomplete="new-password"></div>
 <div style="text-align:right" id="forgotLine"><a href="#" onclick="forgot(event)">Forgot password? මුරපදය අමතක වුණාද?</a></div>
 <p class="msg" id="msg"></p>
-<button class="btn gold" id="mainBtn" onclick="submitAuth()">Login | ඇතුළු වන්න →</button>
+<button type="button" class="btn gold" id="mainBtn" onclick="submitAuth()">Login | ඇතුළු වන්න →</button>
 <p class="muted">— හෝ —</p>
 <a href="https://wa.me/94776292156?text=Hello%20Dakune%20Abul%20Thiyal" style="text-decoration:none"><button class="btn wa">Continue with WhatsApp</button></a>
 <p id="switchLine">Don't have an account? <a href="#" onclick="toggleMode(event)">Create account | ගිණුමක් සාදන්න</a></p>
@@ -35,13 +35,15 @@ function toggleMode(e){e.preventDefault();setMode(mode==='login'?'create':'login
  document.getElementById('heading').textContent=mode==='login'?'Login | ඇතුළු වන්න':'Create account | ගිණුමක් සාදන්න';
  document.getElementById('mainBtn').textContent=mode==='login'?'Login | ඇතුළු වන්න →':'Create account | සාදන්න →';
  document.getElementById('switchLine').innerHTML=mode==='login'?'Don\'t have an account? <a href="#" onclick="toggleMode(event)">Create account | ගිණුමක් සාදන්න</a>':'Already have an account? <a href="#" onclick="toggleMode(event)">Login | ඇතුළු වන්න</a>';}}
-async function hash(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('dakune:'+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-async function submitAuth(){const id=document.getElementById('id').value.trim().toLowerCase(),pw=document.getElementById('pw').value,msg=document.getElementById('msg');
+async function hash(s){try{if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('dakune:'+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}}catch(e){}let h1=5381,h2=52711;const t='dakune:'+s;for(let i=0;i<t.length;i++){h1=((h1<<5)+h1+t.charCodeAt(i))>>>0;h2=((h2<<5)+h2+t.charCodeAt(i)*7)>>>0}return 'fb'+h1.toString(16)+h2.toString(16)}
+function normId(v){return v.trim().toLowerCase().replace(/[\s\-()]/g,'')}
+function findKey(users,id){if(users[id])return id;const digits=id.replace(/\D/g,'');if(digits){for(const k of Object.keys(users)){const kd=k.replace(/\D/g,'');if(kd&&(kd===digits||kd.endsWith(digits.slice(-9))&&digits.length>=9||digits.endsWith(kd.slice(-9))&&kd.length>=9))return k}}return null}
+async function submitAuth(){try{const id=normId(document.getElementById('id').value),pw=document.getElementById('pw').value,msg=document.getElementById('msg');
  if(!id||pw.length<4){msg.textContent='Phone/email සහ අකුරු 4+ password එක දාන්න';return}
  const users=JSON.parse(localStorage.getItem('dakune_users')||'{}'),h=await hash(pw);
- if(mode==='reset'){const pw2=document.getElementById('pw2').value;if(!users[id]){msg.innerHTML='මේ phone/email එකට මේ phone එකේ account එකක් නැහැ. <a href="#" onclick="toggleMode(event);setMode(\'create\')">Create account කරන්න</a>';return}if(pw!==pw2){msg.textContent='අලුත් password දෙක එක වගේ නැහැ, නැවත දාන්න';return}users[id]=h;localStorage.setItem('dakune_users',JSON.stringify(users));setMode('login');const m2=document.getElementById('msg');m2.className='msg ok';m2.textContent='Password එක අලුත් වුණා ✅ දැන් අලුත් password එකෙන් login වෙන්න';document.getElementById('pw').value='';return}
- if(mode==='create'){if(users[id]){msg.textContent='මේ account එක තියෙනවා, login වෙන්න';return}users[id]=h;localStorage.setItem('dakune_users',JSON.stringify(users));}
- else if(users[id]!==h){msg.textContent='Account එක නැහැ හෝ password වැරදියි. Create account කරන්න.';return}
- localStorage.setItem('dakune_session',id);msg.className='msg ok';msg.textContent='ආයුබෝවන්! ❤️';setTimeout(()=>location.href='index.html',600);}
-function forgot(e){e.preventDefault();setMode('reset');const m=document.getElementById('msg');m.textContent='Phone/email එකයි අලුත් password එකයි දාන්න';document.getElementById('id').focus();} /* forgotReset v33 */
+ if(mode==='reset'){const pw2=document.getElementById('pw2').value;const key=findKey(users,id);if(!key){msg.innerHTML='මේ phone/email එකට මේ phone එකේ account එකක් නැහැ. <a href="#" onclick="toggleMode(event);setMode(\'create\')">Create account කරන්න</a>';return}if(pw!==pw2){msg.textContent='අලුත් password දෙක එක වගේ නැහැ, නැවත දාන්න';return}users[key]=h;localStorage.setItem('dakune_users',JSON.stringify(users));setMode('login');const m2=document.getElementById('msg');m2.className='msg ok';m2.textContent='Password එක අලුත් වුණා ✅ දැන් අලුත් password එකෙන් login වෙන්න';document.getElementById('pw').value='';return}
+ if(mode==='create'){if(findKey(users,id)){msg.textContent='මේ account එක තියෙනවා, login වෙන්න';return}users[id]=h;localStorage.setItem('dakune_users',JSON.stringify(users));}
+ else if(users[findKey(users,id)]!==h){msg.textContent='Account එක නැහැ හෝ password වැරදියි. Create account කරන්න.';return}
+ localStorage.setItem('dakune_session',id);msg.className='msg ok';msg.textContent='ආයුබෝවන්! ❤️';setTimeout(()=>location.href='index.html',600);}catch(err){const m=document.getElementById('msg');m.className='msg';m.textContent='මොකක් හරි වැරදුණා, නැවත උත්සාහ කරන්න. ('+(err&&err.message?err.message:err)+')'}}
+function forgot(e){e.preventDefault();setMode('reset');const m=document.getElementById('msg');m.textContent='Phone/email එකයි අලුත් password එකයි දාන්න';document.getElementById('id').focus();} /* forgotReset v34 robust */
 </script></body></html>
