@@ -150,6 +150,15 @@ input[type=text],input[type=date]{width:100%;padding:13px;border-radius:12px;bor
 .clay-lid .lid-glow{opacity:0;transition:opacity .2s}
 .btn-order:active .lid-glow,.btn-pkg:active .lid-glow,.btn-order:hover .lid-glow,.btn-pkg:hover .lid-glow{opacity:.95}
 @media(prefers-reduced-motion:reduce){.order-now,.hero .btn-red,.steam{animation:none}.clay-lid .lid-top{transition:none}}
+
+/* BRAND ACTION 3: Ember Glow Pulse */
+.brand{position:relative;border-radius:999px;padding:4px 10px 4px 4px;animation:brandEmber 2.4s ease-in-out infinite}
+.brand img{animation:brandLogoGlow 2.4s ease-in-out infinite}
+.brand .bt{animation:brandTitleGlow 2.4s ease-in-out infinite}
+@keyframes brandEmber{0%,100%{box-shadow:0 0 0 rgba(255,201,77,0),0 0 6px rgba(255,140,40,.12)}50%{box-shadow:0 0 22px rgba(255,160,50,.38),0 0 8px rgba(255,201,77,.55),inset 0 0 14px rgba(255,170,60,.14)}}
+@keyframes brandLogoGlow{0%,100%{box-shadow:0 0 4px rgba(255,180,70,.25)}50%{box-shadow:0 0 18px rgba(255,170,60,.75),0 0 6px rgba(255,220,150,.9)}}
+@keyframes brandTitleGlow{0%,100%{text-shadow:0 0 2px rgba(255,201,77,.25)}50%{text-shadow:0 0 14px rgba(255,180,70,.85),0 0 4px rgba(255,230,170,.9)}}
+@media(prefers-reduced-motion:reduce){.brand,.brand img,.brand .bt{animation:none}}
 </style></head><body>
 <header><div class="nav">
 <button class="brand" onclick="showTab('home')"><img id="navLogo" alt="දකුණේ ඇබුල් තියල්"><span><span class="bt">දකුණේ ඇබුල් තියල්</span><br><span class="bs">MAYUMI FOOD DIARY</span></span></button>
