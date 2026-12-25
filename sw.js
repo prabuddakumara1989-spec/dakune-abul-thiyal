@@ -1,5 +1,5 @@
-const CACHE='dakune-abul-thiyal-v29-pot-lower-smoke-visible';
-const ASSETS=['.','index.html','manifest.webmanifest'];
+const CACHE='dakune-abul-thiyal-v30-pos';
+const ASSETS=['.','index.html','pos.html','manifest.webmanifest'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim();});
 async function decodeImage(path,type){const r=await fetch(path+'.b64');const t=await r.text();const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new Response(bytes,{headers:{'Content-Type':type}});}
